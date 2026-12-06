@@ -1,3 +1,4 @@
+mod client_lifetime;
 pub mod edit;
 pub mod freshness;
 pub mod handlers;
@@ -33,6 +34,7 @@ const REINDEX_MAX_WAIT: Duration = Duration::from_secs(2);
 struct ServerState {
     initialized: bool,
     shutdown_requested: bool,
+    client_monitor: Option<mpsc::Sender<()>>,
     // Shared with the background reindexer (RFC 0017) and the disk-change
     // reconciliation (RFC 0022). Each is wrapped so the request loop, the
     // reindexer, and the watcher never touch the same data without a lock.
@@ -132,6 +134,9 @@ fn handle_request(state: &mut ServerState, request: RpcRequest) -> Option<i32> {
 
     match method.as_str() {
         "initialize" => {
+            state.client_monitor = client_lifetime::watch(
+                request.params.as_ref().and_then(|p| p["processId"].as_i64()),
+            );
             let root = initialize_state(state, request.params.as_ref());
             // RFC 0009 + RFC 0022: file-operation notifications. `didRename`
             // keeps the graph consistent after an editor rename; `didCreate`

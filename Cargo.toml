@@ -31,6 +31,12 @@ tracing-subscriber = { version = "0.3.20", features = ["env-filter"] }
 unicode-normalization = "0.1.25"
 url = "2.5.7"
 
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Threading"] }
+
 [dev-dependencies]
 assert_cmd = "2"
 criterion = "0.5.1"
