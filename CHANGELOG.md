@@ -5,6 +5,15 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project
 adheres to [Semantic Versioning](https://semver.org/) for post-1.0 releases.
 Pre-1.0 versions may include breaking changes.
 
+## [0.15.8] — Stop orphaned language servers (RFC 0025)
+
+### Fixed
+
+- `downlint server` now exits when its LSP client process dies, even during
+  the initial workspace index. Quitting Neovim during startup no longer leaves
+  a server consuming a CPU core. Clients that omit `processId` retain the
+  existing stdio behavior.
+
 ## [0.15.7] — Exact inline files and safe attachment semantics (RFC 0024)
 
 ### Fixed

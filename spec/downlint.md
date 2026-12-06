@@ -247,7 +247,10 @@ without applying; `--root` as above.
 LSP over stdio (JSON-RPC 2.0, `Content-Length` framing, UTF-16 positions). The **shipped**
 surface:
 
-- **Lifecycle**: `initialize`, `initialized`, `shutdown`, `exit`.
+- **Lifecycle**: `initialize`, `initialized`, `shutdown`, `exit`. When the client
+  supplies a positive `initialize.processId`, the stdio server monitors that
+  process independently of indexing and exits if the client dies, even during
+  initialization. With a null or omitted PID, normal stdio lifecycle applies.
 - **Text sync**: `didOpen`, `didChange`, `didClose` (full-text semantics). Opened or
   edited documents are **upserted** into the index — a file that did not exist at
   `initialize` (even an unsaved buffer) becomes a resolvable link target without a

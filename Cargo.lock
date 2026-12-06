@@ -489,7 +489,7 @@ dependencies = [
 
 [[package]]
 name = "downlint"
-version = "0.15.7"
+version = "0.15.8"
 dependencies = [
  "assert_cmd",
  "clap",
@@ -502,6 +502,7 @@ dependencies = [
  "lsp-types",
  "notify",
  "predicates",
+ "rustix",
  "serde",
  "serde_json",
  "tempfile",
@@ -511,6 +512,7 @@ dependencies = [
  "tracing-subscriber",
  "unicode-normalization",
  "url",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
